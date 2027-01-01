@@ -1,16 +1,20 @@
-import { useState, useEffect } from 'react'
-import './App.css'
-import Header from './components/Header.jsx';
-
-function App() {  
-
-    return (
-    	<>      
-        	<Header></Header>
-        	<main class="page">        
+import {useState} from "react";
+import {BrowserRouter,Routes,Route} from 'react-router-dom'
+import Header from "./components/Header.jsx";
+import Kpi from "./components/kpi.jsx";
+import {initialRovers} from "./data/rovers.js";
+import './App.css';
+export default function App(){
+    const [rovers,setRovers] = useState(initialRovers);
+    return(
+        <>
+        <Header />
+        <main className="page">
             
-        	</main>      
-    	</>
-  )
+            <Kpi rovers = {rovers}></Kpi>
+            
+		
+        </main>
+        </>
+    );
 }
-export default App
